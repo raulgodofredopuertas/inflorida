@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign sec = site.data.secciones | where: "slug", page.seccion | first %}
+<section class="pag-seccion c-{{ sec.color }}">
+  <header class="seccion-cab">
+    <img class="forma" src="{{ '/assets/img/formas/' | append: sec.forma | append: '-' | append: sec.color | append: '.svg' | relative_url }}" alt="">
+    <h1>{{ sec.nombre }}</h1>
+  </header>
+  {{ content }}
+  {% for n in site.data.numeros %}
+  {% assign lista = site.articulos | where: "seccion", page.seccion | where: "numero", n.numero | sort: "orden" %}
+  {% if lista.size > 0 %}
+  <h2 class="num-tit">N.º {{ n.numero }} · {{ n.fecha }}</h2>
+  <div class="rejilla">
+    {% for a in lista %}{% include tarjeta.html articulo=a %}{% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
+</section>

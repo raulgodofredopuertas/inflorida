@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.entradilla | default: page.subtitulo | default: site.description | strip_html | truncate: 160 }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  {% if page.imagen %}<meta property="og:image" content="{{ page.imagen | absolute_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/img/formas/circulo-coral.svg' | relative_url }}">
+</head>
+<body>
+  {% include cabecera.html %}
+  <main>
+    {{ content }}
+  </main>
+  {% include pie.html %}
+</body>
+</html>

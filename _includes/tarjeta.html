@@ -1,0 +1,17 @@
+{% assign a = include.articulo %}
+{% assign sec = site.data.secciones | where: "slug", a.seccion | first %}
+<article class="tarjeta c-{{ sec.color }}{% if include.grande %} tarjeta-grande{% endif %}">
+  <a href="{{ a.url | relative_url }}">
+    <div class="tarjeta-img">
+      {% if a.imagen %}<img src="{{ a.imagen | relative_url }}" alt="{{ a.imagen_alt }}" loading="lazy">
+      {% else %}<div class="sin-img"><img src="{{ '/assets/img/formas/' | append: sec.forma | append: '-crema.svg' | relative_url }}" alt=""></div>{% endif %}
+    </div>
+    <div class="tarjeta-txt">
+      <span class="etiqueta-sec">{{ sec.nombre }}</span>
+      <h3>{{ a.title }}</h3>
+      {% if include.grande and a.entradilla %}<p class="tarjeta-ent">{{ a.entradilla }}</p>
+      {% elsif a.subtitulo %}<p class="tarjeta-sub">{{ a.subtitulo }}</p>{% endif %}
+      {% if a.autores %}<p class="tarjeta-autor">{{ a.autores | truncatewords: 14 }}</p>{% endif %}
+    </div>
+  </a>
+</article>

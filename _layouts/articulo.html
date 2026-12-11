@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% assign sec = site.data.secciones | where: "slug", page.seccion | first %}
+{% assign num = site.data.numeros | where: "numero", page.numero | first %}
+<article class="articulo c-{{ sec.color }} sec-{{ page.seccion }}">
+  <header class="art-cab">
+    <a class="etiqueta-sec" href="{{ '/secciones/' | append: sec.slug | append: '/' | relative_url }}">{{ sec.nombre }}</a>
+    {% if page.antetitulo and page.antetitulo != sec.nombre %}<p class="antetitulo">{{ page.antetitulo }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitulo %}<p class="subtitulo">{{ page.subtitulo }}</p>{% endif %}
+    {% if page.entradilla %}<p class="entradilla">{{ page.entradilla }}</p>{% endif %}
+  </header>
+  {% if page.imagen_cabecera %}
+  <figure class="art-portada"><img src="{{ page.imagen | relative_url }}" alt="{{ page.imagen_alt }}"></figure>
+  {% endif %}
+  <div class="art-cuerpo">
+    {{ content }}
+  </div>
+  <footer class="art-pie">
+    {% if page.autores %}<p class="firma">{{ page.autores }}{% if page.fecha %}<span class="fecha">{{ page.fecha }}</span>{% endif %}</p>{% endif %}
+    <p class="publicado">Publicado en <a href="{{ num.pdf | relative_url }}">InFlorida Magazine #{{ page.numero | prepend: '0' | slice: -2, 2 }}</a> · {{ num.fecha }}</p>
+  </footer>
+</article>
+
+{% assign mas = site.articulos | where: "seccion", page.seccion | sort: "orden" %}
+{% if mas.size > 1 %}
+<section class="mas c-{{ sec.color }}">
+  <h2>Más en {{ sec.nombre }}</h2>
+  <div class="rejilla">
+    {% for a in mas %}{% if a.url != page.url %}{% include tarjeta.html articulo=a %}{% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}

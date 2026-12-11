@@ -1,0 +1,22 @@
+# Configuración de la web de InFlorida Magazine (Jekyll, el generador que usa GitHub Pages)
+title: InFlorida Magazine
+description: La revista del IES La Florida (Las Torres de Cotillas)
+lang: es
+# Dirección de la web en GitHub Pages: https://raulgodofredopuertas.github.io/inflorida/
+# Si algún día se usa un dominio propio, se deja baseurl: ""
+baseurl: /inflorida
+url: https://raulgodofredopuertas.github.io
+
+# Número que se muestra en portada (el más reciente)
+numero_actual: 7
+
+collections:
+  articulos:
+    output: true
+    permalink: /:collection/:name/
+
+defaults:
+  - scope: { path: "", type: articulos }
+    values: { layout: articulo }
+
+exclude: [README.md, COMO-PUBLICAR.md, Gemfile, Gemfile.lock, vendor]

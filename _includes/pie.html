@@ -1,0 +1,8 @@
+<footer class="pie">
+  <div class="pie-formas" aria-hidden="true">
+    {% for s in site.data.secciones limit: 5 %}<img src="{{ '/assets/img/formas/' | append: s.forma | append: '-' | append: s.color | append: '.svg' | relative_url }}" alt="">{% endfor %}
+  </div>
+  <p><strong>InFlorida Magazine</strong> · Revista del IES La Florida</p>
+  <p>Esta revista está coordinada por el Departamento de Comercio y Marketing del IES La Florida.</p>
+  <p>© IES La Florida · Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a></p>
+</footer>

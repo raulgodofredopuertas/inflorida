@@ -1,0 +1,25 @@
+# Secciones de la revista. "color" es una variable de la paleta del IES (ver assets/css/estilo.css)
+- slug: florida-news
+  nombre: Florida News
+  color: verde
+  forma: cuadrado-suave
+- slug: erasmus
+  nombre: Erasmus+
+  color: azul
+  forma: circulo
+- slug: english-corner
+  nombre: The English Corner
+  color: amarillo
+  forma: arco
+- slug: filosofia
+  nombre: Club de Filosofía
+  color: lila
+  forma: flor-5
+- slug: arte-y-cultura
+  nombre: Arte y cultura
+  color: coral
+  forma: rombo
+- slug: comic-zone
+  nombre: Comic zone
+  color: coral
+  forma: aspa

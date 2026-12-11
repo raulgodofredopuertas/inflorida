@@ -1,0 +1,21 @@
+# Hemeroteca: un bloque por número publicado (el más reciente arriba)
+- numero: 7
+  fecha: Diciembre 2026
+  pdf: /numeros/pdf/inflorida-7.pdf
+  portada: /assets/img/portadas/inflorida-7.jpg
+  paginas: 24
+- numero: 6
+  fecha: Junio 2026
+  pdf: /numeros/pdf/inflorida-6.pdf
+  portada: /assets/img/portadas/inflorida-6.jpg
+  paginas: 32
+- numero: 5
+  fecha: Diciembre 2025
+  pdf: /numeros/pdf/inflorida-5.pdf
+  portada: /assets/img/portadas/inflorida-5.jpg
+  paginas: 24
+- numero: 4
+  fecha: Junio 2025
+  pdf: /numeros/pdf/inflorida-4.pdf
+  portada: /assets/img/portadas/inflorida-4.jpg
+  paginas: 20
