@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{% assign actual = site.data.numeros | where: "numero", site.numero_actual | first %}
+{% assign arts = site.articulos | where: "numero", site.numero_actual | sort: "orden" %}
+{% assign destacado = arts | where: "destacado", true | first %}
+
+<section class="portada-num">
+  <p class="num-linea"><span>Número {{ actual.numero }}</span> · {{ actual.fecha }} · <a href="{{ actual.pdf | relative_url }}">Leer la revista en PDF</a></p>
+</section>
+
+<section class="apertura">
+  {% include tarjeta.html articulo=destacado grande=true %}
+</section>
+
+{% assign fn = site.data.secciones | first %}
+{% assign lista = arts | where: "seccion", fn.slug %}
+{% if lista.size > 0 %}
+<section class="bloque-seccion c-{{ fn.color }}">
+  <h2 class="bloque-tit"><a href="{{ '/secciones/' | append: fn.slug | append: '/' | relative_url }}">
+    <img src="{{ '/assets/img/formas/' | append: fn.forma | append: '-' | append: fn.color | append: '.svg' | relative_url }}" alt="">{{ fn.nombre }}</a></h2>
+  <div class="rejilla">
+    {% for a in lista %}{% unless a.destacado %}{% include tarjeta.html articulo=a %}{% endunless %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="bloque-seccion bloque-mas">
+  <h2 class="bloque-tit">Más en este número</h2>
+  <div class="rejilla">
+    {% for a in arts %}{% unless a.destacado or a.seccion == fn.slug %}{% include tarjeta.html articulo=a %}{% endunless %}{% endfor %}
+  </div>
+</section>
+
+<section class="tira-numeros">
+  <h2 class="bloque-tit"><a href="{{ '/numeros/' | relative_url }}">Números anteriores</a></h2>
+  <div class="numeros">
+    {% for n in site.data.numeros %}
+    <a class="numero" href="{{ n.pdf | relative_url }}">
+      <img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}" loading="lazy">
+      <span>N.º {{ n.numero }} · {{ n.fecha }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

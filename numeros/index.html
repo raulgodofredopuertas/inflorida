@@ -1,0 +1,18 @@
+---
+layout: default
+title: Números anteriores
+---
+<section class="pag-numeros">
+  <h1>Números anteriores</h1>
+  <div class="numeros">
+    {% for n in site.data.numeros %}
+    <article class="numero">
+      <a href="{{ n.pdf | relative_url }}"><img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}" loading="lazy"></a>
+      <h2>InFlorida Magazine #{{ n.numero | prepend: '0' | slice: -2, 2 }}</h2>
+      <p>{{ n.fecha }} · {{ n.paginas }} páginas</p>
+      <a class="boton" href="{{ n.pdf | relative_url }}">Leer en PDF</a>
+      {% if n.numero == site.numero_actual %}<a class="boton boton-sec" href="{{ '/' | relative_url }}">Artículos en la web</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
