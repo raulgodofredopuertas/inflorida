@@ -23,3 +23,15 @@
   nombre: Comic zone
   color: coral
   forma: aspa
+- slug: rincon-literario
+  nombre: Rincón literario
+  color: lila
+  forma: medio-circulo
+- slug: vida-en-la-florida
+  nombre: Vida en La Florida
+  color: verde
+  forma: cupula
+- slug: opinion-y-actualidad
+  nombre: Opinión y actualidad
+  color: azul
+  forma: rombo

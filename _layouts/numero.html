@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign n = site.data.numeros | where: "numero", page.numero | first %}
+{% assign arts = site.articulos | where: "numero", page.numero | sort: "orden" %}
+<section class="pag-numero">
+  <header class="numero-cab">
+    <img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}">
+    <div>
+      <h1>InFlorida Magazine #{{ n.numero | prepend: '0' | slice: -2, 2 }}</h1>
+      <p>{{ n.fecha }} · {{ n.paginas }} páginas</p>
+      <a class="boton" href="{{ n.pdf | relative_url }}">Leer en PDF</a>
+    </div>
+  </header>
+  {% for s in site.data.secciones %}
+  {% assign lista = arts | where: "seccion", s.slug %}
+  {% if lista.size > 0 %}
+  <section class="bloque-seccion c-{{ s.color }}">
+    <h2 class="bloque-tit"><a href="{{ '/secciones/' | append: s.slug | append: '/' | relative_url }}">
+      <img src="{{ '/assets/img/formas/' | append: s.forma | append: '-' | append: s.color | append: '.svg' | relative_url }}" alt="">{{ s.nombre }}</a></h2>
+    <div class="rejilla">{% for a in lista %}{% include tarjeta.html articulo=a %}{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% endfor %}
+</section>
