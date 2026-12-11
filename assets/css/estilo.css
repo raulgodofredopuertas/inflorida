@@ -199,3 +199,4 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 20px 60px; }
 .numero-cab h1 { font-family: var(--titulos); font-weight: normal; font-size: clamp(38px, 6vw, 64px); color: var(--azul); margin: 0; line-height: 1; }
 .numero-cab p { color: var(--gris); margin: 6px 0 12px; }
 .pie-formas img { background: #fff; border-radius: 50%; padding: 3px; }
+.art-cuerpo figure.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
