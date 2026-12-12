@@ -11,7 +11,8 @@ title: Números anteriores
       <h2>InFlorida Magazine #{{ n.numero | prepend: '0' | slice: -2, 2 }}</h2>
       <p>{{ n.fecha }} · {{ n.paginas }} páginas</p>
       <a class="boton" href="{{ n.pdf | relative_url }}">Leer en PDF</a>
-      {% if n.numero == site.numero_actual %}<a class="boton boton-sec" href="{{ '/' | relative_url }}">Artículos en la web</a>{% endif %}
+      {% assign arts = site.articulos | where: "numero", n.numero %}
+      {% if arts.size > 0 %}<a class="boton boton-sec" href="{{ '/numeros/' | append: n.numero | append: '/' | relative_url }}">Artículos en la web</a>{% endif %}
     </article>
     {% endfor %}
   </div>
