@@ -7,7 +7,7 @@
   <meta name="description" content="{{ page.entradilla | default: page.subtitulo | default: site.description | strip_html | truncate: 160 }}">
   <meta property="og:title" content="{{ page.title | default: site.title }}">
   {% if page.imagen %}<meta property="og:image" content="{{ page.imagen | absolute_url }}">{% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/img/formas/circulo-coral.svg' | relative_url }}">
 </head>
 <body>
