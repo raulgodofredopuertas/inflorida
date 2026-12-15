@@ -2,10 +2,9 @@
 title: InFlorida Magazine
 description: La revista del IES La Florida (Las Torres de Cotillas)
 lang: es
-# Dirección de la web en GitHub Pages: https://raulgodofredopuertas.github.io/inflorida/
-# Si algún día se usa un dominio propio, se deja baseurl: ""
-baseurl: /inflorida
-url: https://raulgodofredopuertas.github.io
+# Dirección de la web: dominio propio https://inflorida.es (archivo CNAME)
+baseurl: ""
+url: https://inflorida.es
 
 # Número que se muestra en portada (el más reciente)
 numero_actual: 7

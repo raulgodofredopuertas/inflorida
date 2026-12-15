@@ -1,6 +1,6 @@
 # InFlorida Magazine · web
 
-Periódico digital de **InFlorida Magazine**, la revista del IES La Florida (Las Torres de Cotillas).
+Periódico digital de **InFlorida Magazine**, la revista del IES La Florida (Las Torres de Cotillas): https://inflorida.es
 
 La web se genera con [Jekyll](https://jekyllrb.com/), el sistema que GitHub Pages usa de serie: no hay que instalar nada, GitHub la construye sola cada vez que cambia algo en la rama `main`.
 
@@ -23,7 +23,7 @@ Para publicar un artículo nuevo, mira [COMO-PUBLICAR.md](COMO-PUBLICAR.md).
 
 ```
 gem install jekyll
-jekyll serve --baseurl ""
+jekyll serve
 ```
 y abre http://localhost:4000
 
