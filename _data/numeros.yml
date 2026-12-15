@@ -19,3 +19,18 @@
   pdf: /numeros/pdf/inflorida-4.pdf
   portada: /assets/img/portadas/inflorida-4.jpg
   paginas: 20
+- numero: 3
+  fecha: Diciembre 2024
+  pdf: /numeros/pdf/inflorida-3.pdf
+  portada: /assets/img/portadas/inflorida-3.jpg
+  paginas: 20
+- numero: 2
+  fecha: Junio 2024
+  pdf: /numeros/pdf/inflorida-2.pdf
+  portada: /assets/img/portadas/inflorida-2.jpg
+  paginas: 28
+- numero: 1
+  fecha: Febrero 2024
+  pdf: /numeros/pdf/inflorida-1.pdf
+  portada: /assets/img/portadas/inflorida-1.jpg
+  paginas: 20

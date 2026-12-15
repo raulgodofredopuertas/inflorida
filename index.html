@@ -40,7 +40,7 @@ layout: default
       {% for n in site.data.numeros %}
       <a class="numero" href="{{ n.pdf | relative_url }}">
         <img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}" loading="lazy">
-        <span>N.º {{ n.numero }} · {{ n.fecha }}</span>
+        <span>N.º {{ n.numero }}{% if n.fecha %} · {{ n.fecha }}{% endif %}</span>
       </a>
       {% endfor %}
     </div>
