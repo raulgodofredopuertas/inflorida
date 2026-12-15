@@ -15,7 +15,6 @@
       {% for s in site.data.secciones %}
       <li><a class="c-{{ s.color }}" href="{{ '/secciones/' | append: s.slug | append: '/' | relative_url }}">{{ s.nombre }}</a></li>
       {% endfor %}
-      <li><a class="hemeroteca" href="{{ '/numeros/' | relative_url }}">Números anteriores</a></li>
     </ul>
   </nav>
 </header>

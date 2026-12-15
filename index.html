@@ -33,13 +33,25 @@ layout: default
 </section>
 
 <section class="tira-numeros">
-  <h2 class="bloque-tit"><a href="{{ '/numeros/' | relative_url }}">Números anteriores</a></h2>
-  <div class="numeros">
-    {% for n in site.data.numeros %}
-    <a class="numero" href="{{ n.pdf | relative_url }}">
-      <img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}" loading="lazy">
-      <span>N.º {{ n.numero }} · {{ n.fecha }}</span>
-    </a>
-    {% endfor %}
+  <h2 class="bloque-tit"><a href="{{ '/numeros/' | relative_url }}">La revista en papel</a></h2>
+  <div class="carrusel">
+    <button class="carrusel-btn prev" type="button" aria-label="Anterior">‹</button>
+    <div class="carrusel-pista">
+      {% for n in site.data.numeros %}
+      <a class="numero" href="{{ n.pdf | relative_url }}">
+        <img src="{{ n.portada | relative_url }}" alt="Portada del n.º {{ n.numero }}" loading="lazy">
+        <span>N.º {{ n.numero }} · {{ n.fecha }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <button class="carrusel-btn next" type="button" aria-label="Siguiente">›</button>
   </div>
 </section>
+<script>
+document.querySelectorAll('.carrusel').forEach(function (c) {
+  var pista = c.querySelector('.carrusel-pista');
+  var paso = function () { return pista.clientWidth * 0.8; };
+  c.querySelector('.prev').addEventListener('click', function () { pista.scrollBy({ left: -paso(), behavior: 'smooth' }); });
+  c.querySelector('.next').addEventListener('click', function () { pista.scrollBy({ left: paso(), behavior: 'smooth' }); });
+});
+</script>
