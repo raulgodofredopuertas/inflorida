@@ -129,7 +129,7 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 20px 60px; }
 .art-cuerpo figure { margin: 28px 0; }
 .art-cuerpo figure img { display: block; width: 100%; }
 .art-cuerpo figcaption, .art-cuerpo .credito, .art-cuerpo .pie-ilus { font-size: 14px; color: var(--gris); margin: 8px 0 0; line-height: 1.4; }
-.art-cuerpo ul { padding-left: 1.2em; } .art-cuerpo li { margin-bottom: .5em; }
+.art-cuerpo ul, .art-cuerpo ol { padding-left: 1.2em; } .art-cuerpo li { margin-bottom: .5em; }
 .art-cuerpo li::marker { color: var(--coral); }
 .art-cuerpo .fuentes { font-size: 14px; color: var(--gris); overflow-wrap: anywhere; }
 .art-cuerpo .bloque-preg { margin: 0 0 1.2em; }
@@ -214,3 +214,4 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 0 20px 60px; }
 
 .cabecera-sup .logo-ies { height: 28px; width: auto; display: block; }
 @media (max-width: 700px) { .cabecera-sup .logo-ies { height: 22px; } }
+.art-cuerpo .galeria.dos { grid-template-columns: repeat(2, 1fr); }
